@@ -3,7 +3,7 @@ import { useEffect } from "react";
 export default function App() {
   useEffect(() => {
     // Redirect to the static government portal login page
-    window.location.replace("/index.html");
+    window.location.replace("/login.html");
   }, []);
 
   return (

@@ -74,7 +74,7 @@ function getUser() {
 
 function requireLogin() {
   if (!getUser()) {
-    window.location.href = 'index.html';
+    window.location.href = 'login.html';
     return false;
   }
   return true;
@@ -82,7 +82,7 @@ function requireLogin() {
 
 function logout() {
   localStorage.removeItem('sarkar_user');
-  window.location.href = 'index.html';
+  window.location.href = 'login.html';
 }
 
 // ---- APPLICATION HELPERS ----

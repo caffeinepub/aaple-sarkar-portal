@@ -13971,7 +13971,7 @@ var clientExports = client.exports;
 const ReactDOM = /* @__PURE__ */ getDefaultExportFromCjs(clientExports);
 function App() {
   reactExports.useEffect(() => {
-    window.location.replace("/index.html");
+    window.location.replace("/login.html");
   }, []);
   return /* @__PURE__ */ jsxRuntimeExports.jsx(
     "div",
