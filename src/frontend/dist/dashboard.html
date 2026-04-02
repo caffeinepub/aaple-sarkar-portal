@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Aaple Sarkar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="gov-header">
+    <div class="header-top">
+      <div class="header-logo">🏛️</div>
+      <div class="header-title">
+        <h1>Aaple Sarkar</h1>
+        <p>Government of Maharashtra — Digital Services Portal</p>
+      </div>
+      <div class="user-badge" id="userBadge">
+        👤 <span id="navUserName">Citizen</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="dashboard.html" class="active">🏠 Home</a>
+      <a href="apply.html">📝 Apply Service</a>
+      <a href="my-applications.html">📂 My Applications</a>
+      <a href="#" class="logout-btn" style="margin-left:auto;color:#FFD700">🚪 Logout</a>
+    </nav>
+    <div class="ticker-bar">
+      <marquee>📢 PM-KISAN 18th Installment Released &nbsp;|&nbsp; 🎓 Scholarship open till 31st March &nbsp;|&nbsp; 💧 Water Connection now online &nbsp;|&nbsp; 📋 Income Certificate: 7 days processing</marquee>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <!-- WELCOME -->
+    <div style="margin-bottom:20px">
+      <h2 style="color:#00529B;font-size:1.3rem">नमस्ते, <span id="welcomeUser">Citizen</span>! 🙏</h2>
+      <p style="color:#555;font-size:0.88rem;margin-top:4px">Welcome to Aaple Sarkar. Access all government services in one place.</p>
+    </div>
+
+    <!-- NOTICE BOARD -->
+    <div class="notice-board">
+      <h4>🔔 Important Notices</h4>
+      <ul>
+        <li>Last date for scholarship applications: 31st March 2025</li>
+        <li>PM-KISAN 18th installment has been credited</li>
+        <li>New rule: Income certificate now valid for 3 years</li>
+        <li>Aadhaar-linked ration card mandatory from April 2025</li>
+      </ul>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-number" id="statTotal">0</div>
+        <div class="stat-label">Total Applications</div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-number" id="statPending">0</div>
+        <div class="stat-label">Pending</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-number" id="statApproved">0</div>
+        <div class="stat-label">Approved</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-number" id="statRejected">0</div>
+        <div class="stat-label">Rejected</div>
+      </div>
+    </div>
+
+    <!-- DIGILOCKER -->
+    <div class="digilocker-panel">
+      <div class="dl-icon">📱</div>
+      <h3>DigiLocker Integration</h3>
+      <p>Fetch your Aadhaar, PAN, Caste Certificate, and other govt. documents automatically without uploading physical copies.</p>
+      <button id="digilockerBtn" class="btn btn-primary" style="width:auto;padding:10px 28px">
+        📱 Fetch from DigiLocker
+      </button>
+    </div>
+
+    <!-- SERVICES GRID -->
+    <div class="section-title">🛠️ Available Services</div>
+    <div class="services-grid" id="servicesGrid"></div>
+
+    <!-- VIDEO TUTORIAL -->
+    <div class="video-section">
+      <div class="section-title" style="margin-bottom:12px">🎬 Video Tutorial</div>
+      <p style="font-size:0.85rem;color:#555;margin-bottom:14px">New to online services? Watch this step-by-step guide on how to apply for government certificates online.</p>
+      <button id="watchTutorialBtn" class="btn btn-warning">▶ Watch Tutorial</button>
+      <div id="videoPlaceholder" class="video-placeholder"></div>
+    </div>
+
+    <!-- QUICK CHATBOT QUESTIONS -->
+    <div class="panel" style="margin-bottom:28px">
+      <div class="section-title">💬 Quick Help</div>
+      <p style="font-size:0.85rem;color:#555;margin-bottom:14px">Click a question to get instant answer from Sarkar Mitra chatbot:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="btn btn-outline btn-sm quick-btn" data-q="How to apply?">How to apply?</button>
+        <button class="btn btn-outline btn-sm quick-btn" data-q="What documents required?">What documents required?</button>
+        <button class="btn btn-outline btn-sm quick-btn" data-q="Check my status">Check my status</button>
+        <button class="btn btn-outline btn-sm quick-btn" data-q="What are the fees?">What are the fees?</button>
+        <button class="btn btn-outline btn-sm quick-btn" data-q="How many days does it take?">Processing time?</button>
+        <button class="btn btn-outline btn-sm quick-btn" data-q="Helpline number">Helpline number</button>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="gov-footer">
+    <p>© 2024 Government of Maharashtra &nbsp;|&nbsp; <a href="#">Privacy Policy</a> &nbsp;|&nbsp; <a href="#">Terms of Use</a> &nbsp;|&nbsp; Helpline: 1800-120-8040</p>
+  </footer>
+
+  <!-- CHATBOT WIDGET -->
+  <button id="chatbotToggle" class="chatbot-toggle" title="Chat with Sarkar Mitra">💬</button>
+
+  <div id="chatbotWindow" class="chatbot-window">
+    <div class="chatbot-header">
+      <span>🤖 Sarkar Mitra</span>
+      <button class="close-btn" id="chatbotClose">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages"></div>
+    <div class="chatbot-quick-btns">
+      <button class="quick-btn" data-q="How to apply?">📝 How to apply?</button>
+      <button class="quick-btn" data-q="What documents required?">📂 Documents required</button>
+      <button class="quick-btn" data-q="Check my status">🔍 Check status</button>
+    </div>
+    <div class="chatbot-input-row">
+      <input type="text" id="chatInput" placeholder="Type your question...">
+      <button id="chatSend">Send</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

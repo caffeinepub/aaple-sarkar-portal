@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Applications — Aaple Sarkar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="gov-header">
+    <div class="header-top">
+      <div class="header-logo">🏛️</div>
+      <div class="header-title">
+        <h1>Aaple Sarkar</h1>
+        <p>Government of Maharashtra — Digital Services Portal</p>
+      </div>
+      <div class="user-badge">
+        👤 <span id="navUserName">Citizen</span>
+      </div>
+    </div>
+    <nav class="header-nav">
+      <a href="dashboard.html">🏠 Home</a>
+      <a href="apply.html">📝 Apply Service</a>
+      <a href="my-applications.html" class="active">📂 My Applications</a>
+      <a href="#" class="logout-btn" style="margin-left:auto;color:#FFD700">🚪 Logout</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="container">
+
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <h2 style="color:#00529B;font-size:1.25rem">📂 My Applications</h2>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="apply.html" class="btn btn-primary btn-sm">+ New Application</a>
+        <button onclick="clearAllApps()" class="btn btn-secondary btn-sm">🗑️ Clear All</button>
+      </div>
+    </div>
+
+    <!-- LEGEND -->
+    <div style="background:white;border-radius:10px;padding:14px 20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,0.07);display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <span style="font-size:0.82rem;color:#555;font-weight:600">Status Guide:</span>
+      <span class="badge badge-pending">Pending</span>
+      <span style="font-size:0.78rem;color:#666">Application received, awaiting review</span>
+      <span class="badge badge-processing">Processing</span>
+      <span style="font-size:0.78rem;color:#666">Under review by department</span>
+      <span class="badge badge-approved">Approved</span>
+      <span style="font-size:0.78rem;color:#666">Certificate ready for download</span>
+      <span class="badge badge-rejected">Rejected</span>
+      <span style="font-size:0.78rem;color:#666">Reapply with correct documents</span>
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="empty-state" style="display:none;background:white;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.07)">
+      <span class="icon">📭</span>
+      <p style="font-size:1rem;font-weight:600;color:#555;margin-bottom:8px">No Applications Yet</p>
+      <p>You haven't applied for any services. Click the button below to get started.</p>
+      <a href="apply.html" class="btn btn-primary" style="margin-top:16px;display:inline-flex;width:auto">📝 Apply Now</a>
+    </div>
+
+    <!-- TABLE -->
+    <div id="tableWrap" class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference No.</th>
+            <th>Service</th>
+            <th>Applicant</th>
+            <th>Date Applied</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="appTableBody">
+        </tbody>
+      </table>
+    </div>
+
+    <!-- INFO NOTE -->
+    <div style="margin-top:16px;background:#e8f0fe;border-radius:8px;padding:12px 16px;font-size:0.82rem;color:#003d75">
+      <b>ℹ️ Note:</b> This is a simulation. Status updates are for demonstration purposes only. In the live system, you will receive SMS and email notifications when your status changes.
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="gov-footer">
+    <p>© 2024 Government of Maharashtra &nbsp;|&nbsp; Helpline: 1800-120-8040</p>
+  </footer>
+
+  <!-- CHATBOT -->
+  <button id="chatbotToggle" class="chatbot-toggle" title="Chat with Sarkar Mitra">💬</button>
+  <div id="chatbotWindow" class="chatbot-window">
+    <div class="chatbot-header">
+      <span>🤖 Sarkar Mitra</span>
+      <button class="close-btn" id="chatbotClose">✕</button>
+    </div>
+    <div class="chatbot-messages" id="chatMessages"></div>
+    <div class="chatbot-quick-btns">
+      <button class="quick-btn" data-q="Check my status">🔍 Check status</button>
+      <button class="quick-btn" data-q="How many days does it take?">⏳ Processing time</button>
+      <button class="quick-btn" data-q="Helpline number">📞 Helpline</button>
+    </div>
+    <div class="chatbot-input-row">
+      <input type="text" id="chatInput" placeholder="Type your question...">
+      <button id="chatSend">Send</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    function clearAllApps() {
+      if (confirm('Are you sure you want to clear all application history? This cannot be undone.')) {
+        localStorage.removeItem('sarkar_apps');
+        location.reload();
+      }
+    }
+  </script>
+</body>
+</html>
