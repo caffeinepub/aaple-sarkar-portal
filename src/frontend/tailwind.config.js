@@ -15,7 +15,16 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['Plus Jakarta Sans', 'Segoe UI', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Segoe UI', 'system-ui', 'sans-serif'],
+      },
       colors: {
+        "gov-blue": "#00529B",
+        "gov-dark": "#003d75",
+        "gov-gold": "#FFD700",
+        "gov-light": "#f0f4f8",
+        "gov-panel": "#e8f0f9",
         border: "oklch(var(--border))",
         input: "oklch(var(--input))",
         ring: "oklch(var(--ring) / <alpha-value>)",
@@ -74,6 +83,8 @@ export default {
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgba(0,0,0,0.05)",
+        gov: "0 2px 8px rgba(0,82,155,0.10), 0 1px 2px rgba(0,0,0,0.06)",
+        "gov-lg": "0 8px 24px rgba(0,82,155,0.15), 0 2px 6px rgba(0,0,0,0.06)",
       },
       keyframes: {
         "accordion-down": {

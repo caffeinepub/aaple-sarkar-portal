@@ -13969,29 +13969,831 @@ function checkDCE() {
 }
 var clientExports = client.exports;
 const ReactDOM = /* @__PURE__ */ getDefaultExportFromCjs(clientExports);
-function App() {
-  reactExports.useEffect(() => {
-    window.location.replace("/login.html");
-  }, []);
-  return /* @__PURE__ */ jsxRuntimeExports.jsx(
-    "div",
-    {
-      style: {
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#00529B",
-        color: "white",
-        fontFamily: "Segoe UI, Arial, sans-serif",
-        fontSize: "1.1rem"
+const t = {
+  en: {
+    portalName: "GovGuide Portal",
+    navHome: "Home",
+    navServices: "Services",
+    navHelp: "Help",
+    navAbout: "About",
+    langToggle: "EN | हि",
+    heroTitle: "GovGuide Portal",
+    heroSubtitle: "Your guide to applying for government services — step by step, no agent needed.",
+    benefit1Title: "Easy",
+    benefit1Desc: "Simple guided steps anyone can follow",
+    benefit2Title: "Transparent",
+    benefit2Desc: "Know exactly what documents you need",
+    benefit3Title: "No Agent Required",
+    benefit3Desc: "Apply directly, save money and time",
+    servicesTitle: "Government Services",
+    searchPlaceholder: "Search services...",
+    learnMore: "Learn More →",
+    close: "✕ Close",
+    stepByStep: "Step-by-Step Guide",
+    requiredDocs: "Required Documents",
+    processingTime: "Estimated Processing Time",
+    watchVideo: "Watch Tutorial Video",
+    helpTitle: "Common Problems & Solutions",
+    help1Title: "Application Rejected",
+    help1Desc: "Your application may be rejected due to mismatched documents, incomplete information, or incorrect service selection. Re-check all details, ensure Aadhaar matches your name, and re-apply with correct documents.",
+    help2Title: "Documents Upload Issue",
+    help2Desc: "Ensure files are in PDF, JPG, or PNG format and under 2MB. Use a scanner app on your phone. Avoid uploading blurry or incomplete documents. Clear cache and try a different browser if the upload still fails.",
+    help3Title: "Status Pending",
+    help3Desc: "Processing times vary. If your application has been pending beyond the estimated time, visit the helpdesk at your nearest Seva Kendra or call 1800-120-8040 (toll-free). Carry your application reference number.",
+    aboutTitle: "About GovGuide Portal",
+    aboutP1: "GovGuide Portal is a citizen-centric platform designed to make government services accessible to every Indian citizen — regardless of education level, location, or technical literacy. Our mission is to eliminate the need for paid agents or middlemen.",
+    aboutP2: "We provide step-by-step guidance with video tutorials for common services like Income Certificate, Caste Certificate, Domicile Certificate, and Ration Card. Each guide walks you through required documents, the application process, fees, and expected timelines — in plain language.",
+    aboutP3: "Whether you are in a village or a city, GovGuide empowers you to apply for government services directly, transparently, and confidently. Digital India, powered by informed citizens.",
+    helplineBtn: "📞 Contact Helpline",
+    helplineAlert: "Helpline Number: 1800-120-8040 (Toll-free, Mon–Sat 9AM–6PM)",
+    footerCopyright: "© 2025 GovGuide Portal",
+    footerDisclaimer: "This is an educational prototype. Not affiliated with any government body.",
+    backToTop: "↑ Back to Top",
+    noResults: "No services found matching your search.",
+    statLabel1: "Services Covered",
+    statLabel2: "Free to Use",
+    statLabel3: "Agents Needed",
+    needMoreHelp: "Need more help? Our support team is ready to assist.",
+    tollfree: "Toll-free · Mon–Sat · 9AM–6PM",
+    proTip: "Pro Tip",
+    proTipText: "Keep digital copies of all documents on your phone or DigiLocker before visiting the office.",
+    timeNote: "Times are approximate and may vary by district."
+  },
+  hi: {
+    portalName: "गवगाइड पोर्टल",
+    navHome: "होम",
+    navServices: "सेवाएँ",
+    navHelp: "सहायता",
+    navAbout: "हमारे बारे में",
+    langToggle: "हि | EN",
+    heroTitle: "गवगाइड पोर्टल",
+    heroSubtitle: "सरकारी सेवाओं के लिए आवेदन की मार्गदर्शिका — चरण दर चरण, बिना एजेंट के।",
+    benefit1Title: "आसान",
+    benefit1Desc: "सरल मार्गदर्शित चरण जो कोई भी अनुसरण कर सकता है",
+    benefit2Title: "पारदर्शी",
+    benefit2Desc: "जानें कि आपको कौन से दस्तावेज़ चाहिए",
+    benefit3Title: "एजेंट की ज़रूरत नहीं",
+    benefit3Desc: "सीधे आवेदन करें, पैसे और समय बचाएं",
+    servicesTitle: "सरकारी सेवाएँ",
+    searchPlaceholder: "सेवाएँ खोजें...",
+    learnMore: "अधिक जानें →",
+    close: "✕ बंद करें",
+    stepByStep: "चरण-दर-चरण गाइड",
+    requiredDocs: "आवश्यक दस्तावेज़",
+    processingTime: "प्रसंस्करण समय",
+    watchVideo: "ट्यूटोरियल वीडियो देखें",
+    helpTitle: "सामान्य समस्याएं और समाधान",
+    help1Title: "आवेदन अस्वीकृत",
+    help1Desc: "आपका आवेदन दस्तावेज़ों में गड़बड़ी, अधूरी जानकारी, या गलत सेवा चुनने के कारण अस्वीकृत हो सकता है। सभी विवरण फिर से जांचें, सुनिश्चित करें कि आधार में नाम सही हो, और सही दस्तावेज़ों के साथ दोबारा आवेदन करें।",
+    help2Title: "दस्तावेज़ अपलोड समस्या",
+    help2Desc: "सुनिश्चित करें कि फ़ाइलें PDF, JPG, या PNG में हों और 2MB से कम हों। अपने फ़ोन पर स्कैनर ऐप का उपयोग करें। धुंधले या अधूरे दस्तावेज़ अपलोड न करें। यदि समस्या जारी रहे तो कैशे साफ़ करें और दूसरे ब्राउज़र का उपयोग करें।",
+    help3Title: "स्थिति लंबित",
+    help3Desc: "प्रसंस्करण समय भिन्न होता है। यदि आपका आवेदन अनुमानित समय से अधिक लंबित हो, तो निकटतम सेवा केन्द्र पर जाएं या 1800-120-8040 (टोल-फ्री) पर कॉल करें। अपना आवेदन संदर्भ नंबर साथ रखें।",
+    aboutTitle: "गवगाइड पोर्टल के बारे में",
+    aboutP1: "गवगाइड पोर्टल एक नागरिक-केन्द्रित प्लेटफ़ॉर्म है जो हर भारतीय नागरिक को सरकारी सेवाएं सुलभ बनाने के लिए बनाया गया है — शिक्षा स्तर, स्थान या तकनीकी ज्ञान की परवाह किए बिना।",
+    aboutP2: "हम आय प्रमाण पत्र, जाति प्रमाण पत्र, निवास प्रमाण पत्र और राशन कार्ड जैसी सामान्य सेवाओं के लिए वीडियो ट्यूटोरियल के साथ चरण-दर-चरण मार्गदर्शन प्रदान करते हैं।",
+    aboutP3: "चाहे आप गाँव में हों या शहर में, गवगाइड आपको सरकारी सेवाओं के लिए सीधे, पारदर्शी और आत्मविश्वास के साथ आवेदन करने में सक्षम बनाता है। डिजिटल इंडिया, सूचित नागरिकों द्वारा संचालित।",
+    helplineBtn: "📞 हेल्पलाइन संपर्क करें",
+    helplineAlert: "हेल्पलाइन नंबर: 1800-120-8040 (टोल-फ्री, सोम–शनि सुबह 9–शाम 6 बजे)",
+    footerCopyright: "© 2025 गवगाइड पोर्टल",
+    footerDisclaimer: "यह एक शैक्षिक प्रोटोटाइप है। किसी सरकारी निकाय से संबद्ध नहीं।",
+    backToTop: "↑ ऊपर जाएं",
+    noResults: "आपकी खोज से मेल खाने वाली कोई सेवा नहीं मिली।",
+    statLabel1: "सेवाएँ कवर",
+    statLabel2: "निःशुल्क",
+    statLabel3: "एजेंट की ज़रूरत",
+    needMoreHelp: "अधिक सहायता चाहिए? हमारी सहायता टीम तैयार है।",
+    tollfree: "टोल-फ्री · सोम–शनि · सुबह 9–शाम 6 बजे",
+    proTip: "उपयोगी सुझाव",
+    proTipText: "कार्यालय जाने से पहले अपने फ़ोन या DigiLocker पर सभी दस्तावेज़ों की डिजिटल प्रतियां रखें।",
+    timeNote: "समय अनुमानित है और जिले के अनुसार भिन्न हो सकता है।"
+  }
+};
+const services = [
+  {
+    id: "income",
+    icon: "📋",
+    nameEn: "Income Certificate",
+    nameHi: "आय प्रमाण पत्र",
+    descEn: "Official proof of annual family income, required for scholarships and government schemes.",
+    descHi: "वार्षिक पारिवारिक आय का आधिकारिक प्रमाण, छात्रवृत्ति और सरकारी योजनाओं के लिए आवश्यक।",
+    video: "https://www.youtube.com/embed/qMeDFsE6HFM",
+    stepsEn: [
+      "Visit your district tehsildar office or state e-portal",
+      "Fill in the income certificate application form",
+      "Attach supporting documents (Aadhaar, ration card, income proof)",
+      "Pay the nominal fee (₹30–₹50)",
+      "Track your application using the reference number",
+      "Collect the certificate from the office or download online"
+    ],
+    documentsEn: [
+      "Aadhaar Card",
+      "Ration Card",
+      "Self-declaration of income",
+      "Passport-size photo",
+      "Address proof"
+    ],
+    documentsHi: [
+      "आधार कार्ड",
+      "राशन कार्ड",
+      "आय का स्व-घोषणा पत्र",
+      "पासपोर्ट साइज़ फ़ोटो",
+      "पते का प्रमाण"
+    ],
+    processingTimeEn: "7–15 working days",
+    processingTimeHi: "7–15 कार्य दिवस"
+  },
+  {
+    id: "caste",
+    icon: "📜",
+    nameEn: "Caste Certificate",
+    nameHi: "जाति प्रमाण पत्र",
+    descEn: "Official certificate of caste/tribe status required for reservations and welfare schemes.",
+    descHi: "आरक्षण और कल्याण योजनाओं के लिए जाति/जनजाति स्थिति का आधिकारिक प्रमाण पत्र।",
+    video: "https://www.youtube.com/embed/bfDmYQHZWFc",
+    stepsEn: [
+      "Visit the Tehsildar or SDM office, or the state's online portal",
+      "Fill in the caste certificate application form",
+      "Attach Aadhaar and an existing caste certificate from a parent/relative",
+      "Submit the form and pay processing fee",
+      "Get verification done by the revenue officer",
+      "Collect or download the certificate after approval"
+    ],
+    documentsEn: [
+      "Aadhaar Card",
+      "Parent/sibling caste certificate",
+      "Ration Card",
+      "Address proof",
+      "School leaving certificate (for age proof)"
+    ],
+    documentsHi: [
+      "आधार कार्ड",
+      "माता-पिता/भाई-बहन का जाति प्रमाण पत्र",
+      "राशन कार्ड",
+      "पते का प्रमाण",
+      "स्कूल छोड़ने का प्रमाण पत्र (आयु प्रमाण के लिए)"
+    ],
+    processingTimeEn: "15–30 working days",
+    processingTimeHi: "15–30 कार्य दिवस"
+  },
+  {
+    id: "domicile",
+    icon: "🏠",
+    nameEn: "Domicile Certificate",
+    nameHi: "निवास प्रमाण पत्र",
+    descEn: "Proves residence in a particular state — required for jobs, education, and state welfare benefits.",
+    descHi: "किसी राज्य में निवास साबित करता है — नौकरी, शिक्षा और राज्य कल्याण लाभ के लिए आवश्यक।",
+    video: "https://www.youtube.com/embed/3N0g2FHfT7k",
+    stepsEn: [
+      "Go to the tehsildar office or state portal (e.g. e-District portal)",
+      "Fill the domicile application mentioning years of residence",
+      "Attach Aadhaar and address proof documents",
+      "Pay the application fee",
+      "A verification may be done at your address",
+      "Certificate is issued and can be downloaded digitally"
+    ],
+    documentsEn: [
+      "Aadhaar Card",
+      "Rent agreement or electricity bill (address proof)",
+      "Ration Card",
+      "Passport-size photo",
+      "School/college certificate (if applicable)"
+    ],
+    documentsHi: [
+      "आधार कार्ड",
+      "किराया समझौता या बिजली बिल (पते का प्रमाण)",
+      "राशन कार्ड",
+      "पासपोर्ट साइज़ फ़ोटो",
+      "स्कूल/कॉलेज प्रमाण पत्र (यदि लागू हो)"
+    ],
+    processingTimeEn: "7–15 working days",
+    processingTimeHi: "7–15 कार्य दिवस"
+  },
+  {
+    id: "ration",
+    icon: "🌾",
+    nameEn: "Ration Card",
+    nameHi: "राशन कार्ड",
+    descEn: "Entitles families to subsidised food grains under the Public Distribution System (PDS).",
+    descHi: "सार्वजनिक वितरण प्रणाली (PDS) के तहत परिवारों को सब्सिडी वाले खाद्यान्न का अधिकार देता है।",
+    video: "https://www.youtube.com/embed/vgQ3EqNJ5DU",
+    stepsEn: [
+      "Visit the District Supply Office or the state food portal online",
+      "Fill in the ration card application with family member details",
+      "Attach Aadhaar for all members and address proof",
+      "Submit and pay nominal fee if applicable",
+      "A field verification may be conducted",
+      "Ration card issued physically or via SMS/email"
+    ],
+    documentsEn: [
+      "Aadhaar of all family members",
+      "Address proof (utility bill / rent agreement)",
+      "Passport-size photos",
+      "Bank passbook (for BPL verification)",
+      "Old ration card (if renewing)"
+    ],
+    documentsHi: [
+      "सभी परिवार के सदस्यों का आधार",
+      "पते का प्रमाण (बिजली बिल / किराया समझौता)",
+      "पासपोर्ट साइज़ फ़ोटो",
+      "बैंक पासबुक (BPL सत्यापन के लिए)",
+      "पुराना राशन कार्ड (नवीनीकरण के मामले में)"
+    ],
+    processingTimeEn: "30–45 working days",
+    processingTimeHi: "30–45 कार्य दिवस"
+  }
+];
+function scrollTo(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function NavBar({
+  lang,
+  setLang
+}) {
+  const [menuOpen, setMenuOpen] = reactExports.useState(false);
+  const str = t[lang];
+  const navLinks = [
+    { label: str.navHome, section: "home" },
+    { label: str.navServices, section: "services" },
+    { label: str.navHelp, section: "help" },
+    { label: str.navAbout, section: "about" }
+  ];
+  function handleNav(section) {
+    scrollTo(section);
+    setMenuOpen(false);
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("header", { className: "sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs(
+      "nav",
+      {
+        className: "max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16",
+        "aria-label": "Main navigation",
+        children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "button",
+            {
+              type: "button",
+              onClick: () => handleNav("home"),
+              className: "flex items-center gap-2 text-gov-blue font-bold text-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue rounded",
+              "data-ocid": "nav.link",
+              "aria-label": "GovGuide Portal — Go to Home",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { "aria-hidden": "true", children: "🏛️" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: str.portalName })
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "hidden md:flex items-center gap-1", children: [
+            navLinks.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                type: "button",
+                onClick: () => handleNav(link.section),
+                className: "px-4 py-2 text-sm font-medium text-gray-700 hover:text-gov-blue transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue",
+                "data-ocid": "nav.link",
+                children: link.label
+              },
+              link.section
+            )),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                type: "button",
+                onClick: () => setLang(lang === "en" ? "hi" : "en"),
+                className: "ml-3 px-4 py-1.5 text-sm font-semibold border-2 border-gov-blue text-gov-blue rounded-full hover:bg-gov-blue hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue",
+                "data-ocid": "nav.toggle",
+                "aria-label": "Toggle language",
+                children: str.langToggle
+              }
+            )
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex md:hidden items-center gap-2", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                type: "button",
+                onClick: () => setLang(lang === "en" ? "hi" : "en"),
+                className: "px-3 py-1 text-xs font-semibold border-2 border-gov-blue text-gov-blue rounded-full hover:bg-gov-blue hover:text-white transition-colors focus:outline-none",
+                "data-ocid": "nav.toggle",
+                "aria-label": "Toggle language",
+                children: str.langToggle
+              }
+            ),
+            /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "button",
+              {
+                type: "button",
+                onClick: () => setMenuOpen((v) => !v),
+                className: "p-2 rounded text-gov-blue hover:bg-gov-light focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue",
+                "aria-expanded": menuOpen,
+                "aria-label": menuOpen ? "Close menu" : "Open menu",
+                "data-ocid": "nav.toggle",
+                children: menuOpen ? /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-xl leading-none", children: "✕" }) : /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "svg",
+                  {
+                    className: "w-6 h-6",
+                    fill: "none",
+                    stroke: "currentColor",
+                    viewBox: "0 0 24 24",
+                    "aria-hidden": "true",
+                    children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+                      "path",
+                      {
+                        strokeLinecap: "round",
+                        strokeLinejoin: "round",
+                        strokeWidth: 2,
+                        d: "M4 6h16M4 12h16M4 18h16"
+                      }
+                    )
+                  }
+                )
+              }
+            )
+          ] })
+        ]
+      }
+    ),
+    menuOpen && /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "md:hidden bg-white border-t border-gray-100 shadow-lg", children: navLinks.map((link) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+      "button",
+      {
+        type: "button",
+        onClick: () => handleNav(link.section),
+        className: "block w-full text-left px-6 py-3 text-sm font-medium text-gray-700 hover:bg-gov-light hover:text-gov-blue transition-colors",
+        "data-ocid": "nav.link",
+        children: link.label
       },
-      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { style: { textAlign: "center" }, children: [
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { style: { fontSize: "3rem", marginBottom: "12px" }, children: "🏛️" }),
-        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { children: "Loading Aaple Sarkar Portal..." })
+      link.section
+    )) })
+  ] });
+}
+function HeroSection({ lang }) {
+  const str = t[lang];
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "section",
+    {
+      id: "home",
+      className: "hero-gradient text-white py-16 sm:py-24 px-4",
+      "aria-labelledby": "hero-title",
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-4xl mx-auto text-center", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-5xl sm:text-6xl mb-4", "aria-hidden": "true", children: "🏛️" }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "h1",
+          {
+            id: "hero-title",
+            className: "text-3xl sm:text-5xl font-bold mb-4 tracking-tight",
+            children: str.heroTitle
+          }
+        ),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-lg sm:text-xl text-blue-100 mb-12 max-w-2xl mx-auto leading-relaxed", children: str.heroSubtitle }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-4 mt-2", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "div",
+            {
+              className: "benefit-card bg-white text-gray-800 rounded-lg p-5 text-left shadow-gov",
+              "data-ocid": "home.card",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-2xl mb-2", "aria-hidden": "true", children: "✅" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-bold text-gov-blue text-lg mb-1", children: str.benefit1Title }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-gray-600", children: str.benefit1Desc })
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "div",
+            {
+              className: "benefit-card bg-white text-gray-800 rounded-lg p-5 text-left shadow-gov",
+              "data-ocid": "home.card",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-2xl mb-2", "aria-hidden": "true", children: "🔍" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-bold text-gov-blue text-lg mb-1", children: str.benefit2Title }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-gray-600", children: str.benefit2Desc })
+              ]
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "div",
+            {
+              className: "benefit-card bg-white text-gray-800 rounded-lg p-5 text-left shadow-gov",
+              "data-ocid": "home.card",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-2xl mb-2", "aria-hidden": "true", children: "🚫" }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { className: "font-bold text-gov-blue text-lg mb-1", children: str.benefit3Title }),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-gray-600", children: str.benefit3Desc })
+              ]
+            }
+          )
+        ] })
       ] })
     }
   );
+}
+function ServiceDetailPanel({
+  service,
+  lang,
+  onClose
+}) {
+  const str = t[lang];
+  const isHi = lang === "hi";
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs(
+    "section",
+    {
+      className: "service-panel detail-panel-border bg-white rounded-lg shadow-gov-lg overflow-hidden col-span-1 sm:col-span-2",
+      "data-ocid": "services.panel",
+      "aria-label": isHi ? service.nameHi : service.nameEn,
+      children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between px-6 py-4 bg-gov-panel border-b border-blue-100", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center gap-3", children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-3xl", "aria-hidden": "true", children: service.icon }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-bold text-gov-blue text-xl", children: isHi ? service.nameHi : service.nameEn })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              type: "button",
+              onClick: onClose,
+              className: "px-3 py-1.5 text-sm font-medium text-gov-blue border border-gov-blue rounded hover:bg-gov-blue hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue",
+              "data-ocid": "services.close_button",
+              "aria-label": "Close service details",
+              children: str.close
+            }
+          )
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-6 grid grid-cols-1 lg:grid-cols-2 gap-8", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-gov-dark mb-3 text-base", children: [
+              "🎬 ",
+              str.watchVideo
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "video-wrapper mb-6", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+              "iframe",
+              {
+                src: service.video,
+                title: `Tutorial: ${isHi ? service.nameHi : service.nameEn}`,
+                allowFullScreen: true,
+                allow: "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              }
+            ) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-gov-dark mb-3 text-base", children: [
+              "📝 ",
+              str.stepByStep
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("ol", { className: "space-y-2", children: service.stepsEn.map((step, i) => (
+              // Steps are static data; stable string keys derived from content
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("li", { className: "flex gap-3 text-sm text-gray-700", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx(
+                  "span",
+                  {
+                    className: "flex-shrink-0 w-6 h-6 rounded-full bg-gov-blue text-white text-xs font-bold flex items-center justify-center mt-0.5",
+                    "aria-hidden": "true",
+                    children: i + 1
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: step })
+              ] }, step)
+            )) })
+          ] }),
+          /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { children: [
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-gov-dark mb-3 text-base", children: [
+              "📄 ",
+              str.requiredDocs
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsx("ul", { className: "space-y-2 mb-6", children: (isHi ? service.documentsHi : service.documentsEn).map((doc) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+              "li",
+              {
+                className: "flex items-start gap-2 text-sm text-gray-700",
+                children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "span",
+                    {
+                      className: "text-gov-blue font-bold mt-0.5",
+                      "aria-hidden": "true",
+                      children: "•"
+                    }
+                  ),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { children: doc })
+                ]
+              },
+              doc
+            )) }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("h4", { className: "font-semibold text-gov-dark mb-3 text-base", children: [
+              "⏱️ ",
+              str.processingTime
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "info-box", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gov-dark font-semibold text-sm", children: isHi ? service.processingTimeHi : service.processingTimeEn }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-gray-600 text-xs mt-1", children: str.timeNote })
+            ] }),
+            /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-6 p-4 bg-amber-50 border border-amber-200 rounded-lg", children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs font-semibold text-amber-800 mb-1", children: [
+                "💡 ",
+                str.proTip
+              ] }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-amber-700", children: str.proTipText })
+            ] })
+          ] })
+        ] })
+      ]
+    }
+  );
+}
+function ServicesSection({ lang }) {
+  const str = t[lang];
+  const [search, setSearch] = reactExports.useState("");
+  const [selectedId, setSelectedId] = reactExports.useState(null);
+  const isHi = lang === "hi";
+  const filteredServices = reactExports.useMemo(() => {
+    const q = search.toLowerCase();
+    return services.filter(
+      (s) => s.nameEn.toLowerCase().includes(q) || s.nameHi.includes(q) || s.descEn.toLowerCase().includes(q)
+    );
+  }, [search]);
+  const selectedService = services.find((s) => s.id === selectedId) ?? null;
+  function handleCardClick(id) {
+    setSelectedId((prev) => prev === id ? null : id);
+  }
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "section",
+    {
+      id: "services",
+      className: "py-16 px-4 bg-background",
+      "aria-labelledby": "services-title",
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center mb-10", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "h2",
+            {
+              id: "services-title",
+              className: "text-3xl font-bold text-gov-dark mb-2",
+              children: str.servicesTitle
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-16 h-1 bg-gov-gold mx-auto rounded-full" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "max-w-md mx-auto mb-10", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "relative", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "span",
+            {
+              className: "absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-lg",
+              "aria-hidden": "true",
+              children: "🔍"
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "input",
+            {
+              type: "search",
+              value: search,
+              onChange: (e) => setSearch(e.target.value),
+              placeholder: str.searchPlaceholder,
+              className: "w-full pl-10 pr-4 py-3 border-2 border-gray-200 rounded-lg text-sm focus:outline-none focus:border-gov-blue transition-colors bg-white shadow-xs",
+              "aria-label": str.searchPlaceholder,
+              "data-ocid": "services.search_input"
+            }
+          )
+        ] }) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6", children: [
+          filteredServices.length === 0 && /* @__PURE__ */ jsxRuntimeExports.jsxs(
+            "div",
+            {
+              className: "col-span-2 text-center py-12 text-gray-500",
+              "data-ocid": "services.empty_state",
+              children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-4xl block mb-3", "aria-hidden": "true", children: "🔎" }),
+                str.noResults
+              ]
+            }
+          ),
+          filteredServices.map((service, idx) => /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "article",
+            {
+              className: `bg-white rounded-lg shadow-gov border-2 transition-all cursor-pointer hover:shadow-gov-lg hover:-translate-y-0.5 ${selectedId === service.id ? "border-gov-blue" : "border-transparent"}`,
+              "data-ocid": `services.item.${idx + 1}`,
+              children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "p-5", children: [
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-start gap-4 mb-3", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsx("span", { className: "text-4xl", "aria-hidden": "true", children: service.icon }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex-1", children: [
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-bold text-gray-900 text-base mb-1", children: isHi ? service.nameHi : service.nameEn }),
+                    /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-gray-500 leading-relaxed", children: isHi ? service.descHi : service.descEn })
+                  ] })
+                ] }),
+                /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex items-center justify-between pt-3 border-t border-gray-100", children: [
+                  /* @__PURE__ */ jsxRuntimeExports.jsxs("span", { className: "text-xs text-gray-400 font-medium", children: [
+                    "⏱️",
+                    " ",
+                    isHi ? service.processingTimeHi : service.processingTimeEn
+                  ] }),
+                  /* @__PURE__ */ jsxRuntimeExports.jsx(
+                    "button",
+                    {
+                      type: "button",
+                      onClick: () => handleCardClick(service.id),
+                      className: `px-4 py-1.5 text-sm font-semibold rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue ${selectedId === service.id ? "bg-gov-blue text-white" : "bg-gov-panel text-gov-blue hover:bg-gov-blue hover:text-white"}`,
+                      "aria-expanded": selectedId === service.id,
+                      "data-ocid": "services.button",
+                      children: selectedId === service.id ? str.close : str.learnMore
+                    }
+                  )
+                ] })
+              ] })
+            },
+            service.id
+          )),
+          selectedService && /* @__PURE__ */ jsxRuntimeExports.jsx(
+            ServiceDetailPanel,
+            {
+              service: selectedService,
+              lang,
+              onClose: () => setSelectedId(null)
+            }
+          )
+        ] })
+      ] })
+    }
+  );
+}
+function HelpSection({ lang }) {
+  const str = t[lang];
+  const helpCards = [
+    {
+      icon: "❌",
+      title: str.help1Title,
+      desc: str.help1Desc,
+      ocid: "help.item.1"
+    },
+    {
+      icon: "📁",
+      title: str.help2Title,
+      desc: str.help2Desc,
+      ocid: "help.item.2"
+    },
+    {
+      icon: "⏳",
+      title: str.help3Title,
+      desc: str.help3Desc,
+      ocid: "help.item.3"
+    }
+  ];
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "section",
+    {
+      id: "help",
+      className: "py-16 px-4 bg-gov-light",
+      "aria-labelledby": "help-title",
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center mb-10", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("h2", { id: "help-title", className: "text-3xl font-bold text-gov-dark mb-2", children: str.helpTitle }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-16 h-1 bg-gov-gold mx-auto rounded-full" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "grid grid-cols-1 sm:grid-cols-3 gap-5", children: helpCards.map((card) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "div",
+          {
+            className: "bg-white rounded-lg p-6 shadow-gov border border-gray-100 hover:shadow-gov-lg transition-shadow",
+            "data-ocid": card.ocid,
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-4xl mb-4", "aria-hidden": "true", children: card.icon }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("h3", { className: "font-bold text-gray-900 text-base mb-2", children: card.title }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm text-gray-600 leading-relaxed", children: card.desc })
+            ]
+          },
+          card.ocid
+        )) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-10 bg-gov-blue rounded-xl p-6 text-center text-white", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm font-medium mb-1 opacity-80", children: str.needMoreHelp }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-2xl font-bold", children: "📞 1800-120-8040" }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-sm opacity-70 mt-1", children: str.tollfree })
+        ] })
+      ] })
+    }
+  );
+}
+function AboutSection({ lang }) {
+  const str = t[lang];
+  const [showHelpline, setShowHelpline] = reactExports.useState(false);
+  const stats = [
+    { value: "25+", label: str.statLabel1 },
+    { value: "100%", label: str.statLabel2 },
+    { value: "0", label: str.statLabel3 }
+  ];
+  return /* @__PURE__ */ jsxRuntimeExports.jsx(
+    "section",
+    {
+      id: "about",
+      className: "py-16 px-4 bg-white",
+      "aria-labelledby": "about-title",
+      children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-3xl mx-auto", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center mb-10", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "h2",
+            {
+              id: "about-title",
+              className: "text-3xl font-bold text-gov-dark mb-2",
+              children: str.aboutTitle
+            }
+          ),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "w-16 h-1 bg-gov-gold mx-auto rounded-full" })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "space-y-5 text-gray-700 leading-relaxed text-sm sm:text-base", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: str.aboutP1 }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: str.aboutP2 }),
+          /* @__PURE__ */ jsxRuntimeExports.jsx("p", { children: str.aboutP3 })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-10 grid grid-cols-3 gap-4 text-center", children: stats.map((stat) => /* @__PURE__ */ jsxRuntimeExports.jsxs(
+          "div",
+          {
+            className: "bg-gov-light rounded-lg p-4 border border-gray-200",
+            children: [
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-2xl font-bold text-gov-blue", children: stat.value }),
+              /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "text-xs text-gray-500 mt-1", children: stat.label })
+            ]
+          },
+          stat.label
+        )) }),
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "mt-8 text-center", children: [
+          /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "button",
+            {
+              type: "button",
+              onClick: () => {
+                setShowHelpline((v) => !v);
+                if (!showHelpline) {
+                  window.alert(str.helplineAlert);
+                }
+              },
+              className: "inline-flex items-center gap-2 px-6 py-3 bg-gov-blue text-white font-semibold rounded-lg hover:bg-gov-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue",
+              "data-ocid": "about.primary_button",
+              children: str.helplineBtn
+            }
+          ),
+          showHelpline && /* @__PURE__ */ jsxRuntimeExports.jsx(
+            "p",
+            {
+              className: "mt-3 text-gov-blue font-semibold text-sm",
+              "aria-live": "polite",
+              children: "📞 1800-120-8040"
+            }
+          )
+        ] })
+      ] })
+    }
+  );
+}
+function Footer({ lang }) {
+  const str = t[lang];
+  const year = (/* @__PURE__ */ new Date()).getFullYear();
+  return /* @__PURE__ */ jsxRuntimeExports.jsx("footer", { className: "bg-gov-dark text-white py-8 px-4", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "max-w-6xl mx-auto", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "flex flex-col sm:flex-row items-center justify-between gap-4", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "text-center sm:text-left", children: [
+        /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "font-bold text-base", children: [
+          "🏛️ ",
+          str.footerCopyright.replace("2025", String(year))
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-blue-200 mt-1", children: str.footerDisclaimer })
+      ] }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "button",
+        {
+          type: "button",
+          onClick: () => scrollTo("home"),
+          className: "text-sm font-medium text-blue-200 hover:text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded px-2 py-1",
+          "data-ocid": "nav.link",
+          "aria-label": "Back to top",
+          children: str.backToTop
+        }
+      )
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "mt-6 pt-4 border-t border-blue-800 text-center", children: /* @__PURE__ */ jsxRuntimeExports.jsxs("p", { className: "text-xs text-blue-300", children: [
+      "© ",
+      year,
+      ". Built with love using",
+      " ",
+      /* @__PURE__ */ jsxRuntimeExports.jsx(
+        "a",
+        {
+          href: `https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${encodeURIComponent(window.location.hostname)}`,
+          target: "_blank",
+          rel: "noopener noreferrer",
+          className: "underline hover:text-white transition-colors",
+          children: "caffeine.ai"
+        }
+      )
+    ] }) })
+  ] }) });
+}
+function App() {
+  const [lang, setLang] = reactExports.useState("en");
+  return /* @__PURE__ */ jsxRuntimeExports.jsxs("div", { className: "min-h-screen flex flex-col", children: [
+    /* @__PURE__ */ jsxRuntimeExports.jsx(NavBar, { lang, setLang }),
+    /* @__PURE__ */ jsxRuntimeExports.jsxs("main", { className: "flex-1", children: [
+      /* @__PURE__ */ jsxRuntimeExports.jsx(HeroSection, { lang }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(ServicesSection, { lang }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(HelpSection, { lang }),
+      /* @__PURE__ */ jsxRuntimeExports.jsx(AboutSection, { lang })
+    ] }),
+    /* @__PURE__ */ jsxRuntimeExports.jsx(Footer, { lang })
+  ] });
 }
 const alphabet = "abcdefghijklmnopqrstuvwxyz234567";
 const lookupTable = /* @__PURE__ */ Object.create(null);
@@ -14315,8 +15117,8 @@ function getCrc32(buf) {
   let crc = -1;
   for (let i = 0; i < buf.length; i++) {
     const byte = buf[i];
-    const t = (byte ^ crc) & 255;
-    crc = lookUpTable[t] ^ crc >>> 8;
+    const t2 = (byte ^ crc) & 255;
+    crc = lookUpTable[t2] ^ crc >>> 8;
   }
   return (crc ^ -1) >>> 0;
 }
@@ -15617,26 +16419,26 @@ class Type {
   }
 }
 class PrimitiveType extends Type {
-  checkType(t) {
-    if (this.name !== t.name) {
-      throw new Error(`type mismatch: type on the wire ${t.name}, expect type ${this.name}`);
+  checkType(t2) {
+    if (this.name !== t2.name) {
+      throw new Error(`type mismatch: type on the wire ${t2.name}, expect type ${this.name}`);
     }
-    return t;
+    return t2;
   }
   _buildTypeTableImpl(_typeTable) {
     return;
   }
 }
 class ConstructType extends Type {
-  checkType(t) {
-    if (t instanceof RecClass) {
-      const ty = t.getType();
+  checkType(t2) {
+    if (t2 instanceof RecClass) {
+      const ty = t2.getType();
       if (typeof ty === "undefined") {
         throw new Error("type mismatch with uninitialized type");
       }
       return ty;
     }
-    throw new Error(`type mismatch: type on the wire ${t.name}, expect type ${this.name}`);
+    throw new Error(`type mismatch: type on the wire ${t2.name}, expect type ${this.name}`);
   }
   encodeType(typeTable) {
     return typeTable.indexOf(this.name);
@@ -15692,8 +16494,8 @@ class NullClass extends PrimitiveType {
   encodeType() {
     return slebEncode(IDLTypeIds.Null);
   }
-  decodeValue(_b2, t) {
-    this.checkType(t);
+  decodeValue(_b2, t2) {
+    this.checkType(t2);
     return null;
   }
   get name() {
@@ -15719,9 +16521,9 @@ class ReservedClass extends PrimitiveType {
   encodeType() {
     return slebEncode(IDLTypeIds.Reserved);
   }
-  decodeValue(b, t) {
-    if (t.name !== this.name) {
-      t.decodeValue(b, t);
+  decodeValue(b, t2) {
+    if (t2.name !== this.name) {
+      t2.decodeValue(b, t2);
     }
     return null;
   }
@@ -15750,8 +16552,8 @@ class IntClass extends PrimitiveType {
   encodeType() {
     return slebEncode(IDLTypeIds.Int);
   }
-  decodeValue(b, t) {
-    this.checkType(t);
+  decodeValue(b, t2) {
+    this.checkType(t2);
     return slebDecode(b);
   }
   get name() {
@@ -15782,8 +16584,8 @@ class NatClass extends PrimitiveType {
   encodeType() {
     return slebEncode(IDLTypeIds.Nat);
   }
-  decodeValue(b, t) {
-    this.checkType(t);
+  decodeValue(b, t2) {
+    this.checkType(t2);
     return lebDecode(b);
   }
   get name() {
@@ -15829,8 +16631,8 @@ class FloatClass extends PrimitiveType {
     const opcode = this._bits === 32 ? IDLTypeIds.Float32 : IDLTypeIds.Float64;
     return slebEncode(opcode);
   }
-  decodeValue(b, t) {
-    this.checkType(t);
+  decodeValue(b, t2) {
+    this.checkType(t2);
     const bytes = safeRead(b, this._bits / 8);
     const view = uint8ToDataView(bytes);
     if (this._bits === 32) {
@@ -15883,8 +16685,8 @@ class FixedIntClass extends PrimitiveType {
     const offset = Math.log2(this._bits) - 3;
     return slebEncode(-9 - offset);
   }
-  decodeValue(b, t) {
-    this.checkType(t);
+  decodeValue(b, t2) {
+    this.checkType(t2);
     const num = readIntLE(b, this._bits / 8);
     if (this._bits <= 32) {
       return Number(num);
@@ -15935,8 +16737,8 @@ class FixedNatClass extends PrimitiveType {
     const offset = Math.log2(this._bits) - 3;
     return slebEncode(-5 - offset);
   }
-  decodeValue(b, t) {
-    this.checkType(t);
+  decodeValue(b, t2) {
+    this.checkType(t2);
     const num = readUIntLE(b, this._bits / 8);
     if (this._bits <= 32) {
       return Number(num);
@@ -16037,8 +16839,8 @@ index ${idx} -> ${e.message}`);
     const buffer = this._type.encodeType(typeTable);
     typeTable.add(this, concat(opCode, buffer));
   }
-  decodeValue(b, t) {
-    const vec = this.checkType(t);
+  decodeValue(b, t2) {
+    const vec = this.checkType(t2);
     if (!(vec instanceof VecClass)) {
       throw new Error("Not a vector type");
     }
@@ -16148,16 +16950,16 @@ class OptClass extends ConstructType {
     const buffer = this._type.encodeType(typeTable);
     typeTable.add(this, concat(opCode, buffer));
   }
-  decodeValue(b, t) {
-    if (t instanceof NullClass) {
+  decodeValue(b, t2) {
+    if (t2 instanceof NullClass) {
       return [];
     }
-    if (t instanceof ReservedClass) {
+    if (t2 instanceof ReservedClass) {
       return [];
     }
-    let wireType = t;
-    if (t instanceof RecClass) {
-      const ty = t.getType();
+    let wireType = t2;
+    if (t2 instanceof RecClass) {
+      const ty = t2.getType();
       if (typeof ty === "undefined") {
         throw new Error("type mismatch with uninitialized type");
       } else
@@ -16190,11 +16992,11 @@ class OptClass extends ConstructType {
     } else {
       const checkpoint = b.save();
       try {
-        const v = this._type.decodeValue(b, t);
+        const v = this._type.decodeValue(b, t2);
         return [v];
       } catch (e) {
         b.restore(checkpoint);
-        wireType.decodeValue(b, t);
+        wireType.decodeValue(b, t2);
         return [];
       }
     }
@@ -16239,12 +17041,12 @@ class RecordClass extends ConstructType {
     return res;
   }
   covariant(x) {
-    if (typeof x === "object" && this._fields.every(([k, t]) => {
+    if (typeof x === "object" && this._fields.every(([k, t2]) => {
       if (!x.hasOwnProperty(k)) {
         throw new Error(`Record is missing key "${k}".`);
       }
       try {
-        return t.covariant(x[k]);
+        return t2.covariant(x[k]);
       } catch (e) {
         throw new Error(`Invalid ${this.display()} argument: 
 
@@ -16266,8 +17068,8 @@ field ${k} -> ${e.message}`);
     const fields = this._fields.map(([key, value]) => concat(lebEncode(idlLabelToId(key)), value.encodeType(T)));
     T.add(this, concat(opCode, len, concat(...fields)));
   }
-  decodeValue(b, t) {
-    const record = this.checkType(t);
+  decodeValue(b, t2) {
+    const record = this.checkType(t2);
     if (!(record instanceof RecordClass)) {
       throw new Error("Not a record type");
     }
@@ -16377,8 +17179,8 @@ variant ${k} -> ${e.message}`);
     const fields = this._fields.map(([key, value]) => concat(lebEncode(idlLabelToId(key)), value.encodeType(typeTable)));
     typeTable.add(this, concat(opCode, len, ...fields));
   }
-  decodeValue(b, t) {
-    const variant = this.checkType(t);
+  decodeValue(b, t2) {
+    const variant = this.checkType(t2);
     if (!(variant instanceof VariantClass)) {
       throw new Error("Not a variant type");
     }
@@ -16441,8 +17243,8 @@ const _RecClass = class _RecClass extends ConstructType {
     }
     return v.visitRec(this, this._type, d);
   }
-  fill(t) {
-    this._type = t;
+  fill(t2) {
+    this._type = t2;
   }
   getType() {
     return this._type;
@@ -16466,11 +17268,11 @@ const _RecClass = class _RecClass extends ConstructType {
     this._type.buildTypeTable(typeTable);
     typeTable.merge(this, this._type.name);
   }
-  decodeValue(b, t) {
+  decodeValue(b, t2) {
     if (!this._type) {
       throw Error("Recursive type uninitialized.");
     }
-    return this._type.decodeValue(b, t);
+    return this._type.decodeValue(b, t2);
   }
   get name() {
     return `rec_${this._id}`;
@@ -16509,7 +17311,7 @@ class FuncClass extends ConstructType {
     if (types.length !== v.length) {
       throw new Error("arity mismatch");
     }
-    return "(" + types.map((t, i) => t.valueToString(v[i])).join(", ") + ")";
+    return "(" + types.map((t2, i) => t2.valueToString(v[i])).join(", ") + ")";
   }
   constructor(argTypes, retTypes, annotations = []) {
     super();
@@ -16545,8 +17347,8 @@ class FuncClass extends ConstructType {
     const anns = concat(...this.annotations.map((a) => this.encodeAnnotation(a)));
     T.add(this, concat(opCode, argLen, args, retLen, rets, annLen, anns));
   }
-  decodeValue(b, t) {
-    const tt = t instanceof RecClass ? t.getType() ?? t : t;
+  decodeValue(b, t2) {
+    const tt = t2 instanceof RecClass ? t2.getType() ?? t2 : t2;
     if (!subtype(tt, this)) {
       throw new Error(`Cannot decode function reference at type ${this.display()} from wire type ${tt.display()}`);
     }
@@ -16631,8 +17433,8 @@ class ServiceClass extends ConstructType {
     });
     T.add(this, concat(opCode, len, ...meths));
   }
-  decodeValue(b, t) {
-    const tt = t instanceof RecClass ? t.getType() ?? t : t;
+  decodeValue(b, t2) {
+    const tt = t2 instanceof RecClass ? t2.getType() ?? t2 : t2;
     if (!subtype(tt, this)) {
       throw new Error(`Cannot decode service reference at type ${this.display()} from wire type ${tt.display()}`);
     }
@@ -16667,8 +17469,8 @@ new FixedNatClass(8);
 new FixedNatClass(16);
 new FixedNatClass(32);
 new FixedNatClass(64);
-function Service(t) {
-  return new ServiceClass(t);
+function Service(t2) {
+  return new ServiceClass(t2);
 }
 class Relations {
   constructor(relations = /* @__PURE__ */ new Map()) {
@@ -16729,8 +17531,8 @@ function eqFunctionAnnotations(t1, t2) {
   }
   return true;
 }
-function canBeOmmitted(t) {
-  return t instanceof OptClass || t instanceof NullClass || t instanceof ReservedClass;
+function canBeOmmitted(t2) {
+  return t2 instanceof OptClass || t2 instanceof NullClass || t2 instanceof ReservedClass;
 }
 function subtype(t1, t2) {
   const relations = subtypeCache.copy();
@@ -17145,13 +17947,13 @@ function tonelliShanks(P) {
       throw new Error("Cannot find square root");
     let M = S;
     let c = Fp2.mul(Fp2.ONE, cc);
-    let t = Fp2.pow(n, Q);
+    let t2 = Fp2.pow(n, Q);
     let R = Fp2.pow(n, Q1div2);
-    while (!Fp2.eql(t, Fp2.ONE)) {
-      if (Fp2.is0(t))
+    while (!Fp2.eql(t2, Fp2.ONE)) {
+      if (Fp2.is0(t2))
         return Fp2.ZERO;
       let i = 1;
-      let t_tmp = Fp2.sqr(t);
+      let t_tmp = Fp2.sqr(t2);
       while (!Fp2.eql(t_tmp, Fp2.ONE)) {
         i++;
         t_tmp = Fp2.sqr(t_tmp);
@@ -17162,7 +17964,7 @@ function tonelliShanks(P) {
       const b = Fp2.pow(c, exponent);
       M = i;
       c = Fp2.sqr(b);
-      t = Fp2.mul(t, c);
+      t2 = Fp2.mul(t2, c);
       R = Fp2.mul(R, b);
     }
     return R;
@@ -18742,11 +19544,11 @@ class DelegationChain {
           _parseBlob(pubkey),
           BigInt("0x" + expiration),
           // expiration in JSON is an hexa string (See toJSON() below).
-          targets && targets.map((t) => {
-            if (typeof t !== "string") {
+          targets && targets.map((t2) => {
+            if (typeof t2 !== "string") {
               throw new Error("Invalid target.");
             }
-            return Principal.fromHex(t);
+            return Principal.fromHex(t2);
           })
         ),
         signature: _parseBlob(signature)
@@ -18776,7 +19578,7 @@ class DelegationChain {
             expiration: delegation.expiration.toString(16),
             pubkey: safeBytesToHex(delegation.pubkey),
             ...targets && {
-              targets: targets.map((t) => t.toHex())
+              targets: targets.map((t2) => t2.toHex())
             }
           },
           signature: safeBytesToHex(signature)
