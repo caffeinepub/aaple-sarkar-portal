@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 // ─────────────────────────────────────────────
 // Types
@@ -18,6 +18,12 @@ interface Service {
   documentsHi: string[];
   processingTimeEn: string;
   processingTimeHi: string;
+}
+
+interface ChatMessage {
+  id: number;
+  from: "bot" | "user";
+  text: string;
 }
 
 // ─────────────────────────────────────────────
@@ -297,6 +303,331 @@ function scrollTo(id: string) {
   if (el) {
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+}
+
+// ─────────────────────────────────────────────
+// Chatbot: bot logic
+// ─────────────────────────────────────────────
+const chatTopics = {
+  en: [
+    "Income Certificate",
+    "Caste Certificate",
+    "Domicile Certificate",
+    "Ration Card",
+    "Application Rejected",
+    "Upload Issue",
+    "Status Check",
+    "📞 Helpline",
+  ],
+  hi: [
+    "आय प्रमाण पत्र",
+    "जाति प्रमाण पत्र",
+    "निवास प्रमाण पत्र",
+    "राशन कार्ड",
+    "आवेदन अस्वीकृत",
+    "अपलोड समस्या",
+    "स्थिति जाँच",
+    "📞 हेल्पलाइन",
+  ],
+};
+
+const botResponses: Record<string, { en: string; hi: string }> = {
+  income: {
+    en: "📋 Income Certificate requires: Aadhaar, Ration Card, self-declaration of income, passport photo, address proof. Processing: 7–15 working days. Fee: ₹30–₹50. Apply at your tehsildar office or state e-portal.",
+    hi: "📋 आय प्रमाण पत्र के लिए आवश्यक: आधार, राशन कार्ड, आय का स्व-घोषणा पत्र, पासपोर्ट फ़ोटो, पते का प्रमाण। प्रसंस्करण समय: 7–15 कार्य दिवस। शुल्क: ₹30–₹50। अपने तहसीलदार कार्यालय या राज्य ई-पोर्टल पर आवेदन करें।",
+  },
+  caste: {
+    en: "📜 Caste Certificate requires: Aadhaar, parent's caste certificate, Ration Card, address proof, school leaving certificate. Processing: 15–30 working days. Apply at Tehsildar/SDM office.",
+    hi: "📜 जाति प्रमाण पत्र के लिए आवश्यक: आधार, माता-पिता का जाति प्रमाण पत्र, राशन कार्ड, पते का प्रमाण, स्कूल छोड़ने का प्रमाण पत्र। प्रसंस्करण: 15–30 कार्य दिवस। तहसीलदार/SDM कार्यालय में आवेदन करें।",
+  },
+  domicile: {
+    en: "🏠 Domicile Certificate requires: Aadhaar, rent/electricity bill, Ration Card, passport photo. Processing: 7–15 working days. Apply at tehsildar office or e-District portal.",
+    hi: "🏠 निवास प्रमाण पत्र के लिए आवश्यक: आधार, किराया/बिजली बिल, राशन कार्ड, पासपोर्ट फ़ोटो। प्रसंस्करण: 7–15 कार्य दिवस। तहसीलदार कार्यालय या e-District पोर्टल पर आवेदन करें।",
+  },
+  ration: {
+    en: "🌾 Ration Card requires: Aadhaar of all family members, address proof, passport photos, bank passbook. Processing: 30–45 working days. Apply at District Supply Office.",
+    hi: "🌾 राशन कार्ड के लिए आवश्यक: सभी परिवार सदस्यों का आधार, पते का प्रमाण, पासपोर्ट फ़ोटो, बैंक पासबुक। प्रसंस्करण: 30–45 कार्य दिवस। जिला आपूर्ति कार्यालय में आवेदन करें।",
+  },
+  rejected: {
+    en: "❌ Application rejected? Re-check: (1) Documents match Aadhaar name, (2) All fields filled correctly, (3) Files are clear (PDF/JPG under 2MB). Re-apply with corrected documents.",
+    hi: "❌ आवेदन अस्वीकृत? जाँच करें: (1) दस्तावेज़ आधार नाम से मेल खाते हों, (2) सभी फ़ील्ड सही भरे हों, (3) फ़ाइलें स्पष्ट हों (PDF/JPG, 2MB से कम)। सही दस्तावेज़ों के साथ पुनः आवेदन करें।",
+  },
+  upload: {
+    en: "📁 Upload tips: Use PDF, JPG or PNG. File must be under 2MB. Use a scanner app on your phone. Clear browser cache if issue persists.",
+    hi: "📁 अपलोड सुझाव: PDF, JPG या PNG का उपयोग करें। फ़ाइल 2MB से कम होनी चाहिए। अपने फ़ोन पर स्कैनर ऐप का उपयोग करें। समस्या बनी रहे तो ब्राउज़र कैशे साफ़ करें।",
+  },
+  status: {
+    en: "⏳ Check status at your state's e-District portal using your application reference number. If pending beyond estimated time, call 1800-120-8040.",
+    hi: "⏳ अपने आवेदन संदर्भ नंबर का उपयोग करके अपने राज्य के e-District पोर्टल पर स्थिति जाँचें। अनुमानित समय से अधिक लंबित होने पर 1800-120-8040 पर कॉल करें।",
+  },
+  helpline: {
+    en: "📞 Helpline: 1800-120-8040 (Toll-free, Mon–Sat, 9AM–6PM). You can also visit your nearest Seva Kendra.",
+    hi: "📞 हेल्पलाइन: 1800-120-8040 (टोल-फ्री, सोम–शनि, सुबह 9–शाम 6 बजे)। आप अपने निकटतम सेवा केंद्र पर भी जा सकते हैं।",
+  },
+  fallback: {
+    en: "I'm not sure about that. Please choose one of the options below or call 1800-120-8040.",
+    hi: "मुझे इसके बारे में जानकारी नहीं है। कृपया नीचे दिए गए विकल्पों में से चुनें या 1800-120-8040 पर कॉल करें।",
+  },
+};
+
+function getBotResponse(
+  input: string,
+  lang: Lang,
+): { key: string; text: string } {
+  const q = input.toLowerCase();
+
+  // Topic button clicks — match by display label
+  if (q.includes("income certificate") || q.includes("आय प्रमाण पत्र"))
+    return { key: "income", text: botResponses.income[lang] };
+  if (q.includes("caste certificate") || q.includes("जाति प्रमाण पत्र"))
+    return { key: "caste", text: botResponses.caste[lang] };
+  if (
+    q.includes("domicile") ||
+    q.includes("निवास") ||
+    q.includes("residence") ||
+    q.includes("nivas")
+  )
+    return { key: "domicile", text: botResponses.domicile[lang] };
+  if (q.includes("ration") || q.includes("राशन"))
+    return { key: "ration", text: botResponses.ration[lang] };
+  if (
+    q.includes("reject") ||
+    q.includes("अस्वीकृत") ||
+    q.includes("application rejected")
+  )
+    return { key: "rejected", text: botResponses.rejected[lang] };
+  if (q.includes("upload") || q.includes("file") || q.includes("अपलोड"))
+    return { key: "upload", text: botResponses.upload[lang] };
+  if (
+    q.includes("status") ||
+    q.includes("pending") ||
+    q.includes("track") ||
+    q.includes("स्थिति") ||
+    q.includes("status check")
+  )
+    return { key: "status", text: botResponses.status[lang] };
+  if (
+    q.includes("help") ||
+    q.includes("phone") ||
+    q.includes("call") ||
+    q.includes("helpline") ||
+    q.includes("हेल्पलाइन") ||
+    q.includes("📞")
+  )
+    return { key: "helpline", text: botResponses.helpline[lang] };
+
+  return { key: "fallback", text: botResponses.fallback[lang] };
+}
+
+// ─────────────────────────────────────────────
+// Component: Chatbot
+// ─────────────────────────────────────────────
+function Chatbot({ lang }: { lang: Lang }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [inputValue, setInputValue] = useState("");
+  const [showBackToMenu, setShowBackToMenu] = useState(false);
+  const [_msgIdCounter, setMsgIdCounter] = useState(0);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const hasOpenedRef = useRef(false);
+
+  const welcomeMsg = {
+    en: "Hi! I'm Sarkar Mitra 🙏 How can I help you today?",
+    hi: "नमस्ते! मैं सरकार मित्र हूँ 🙏 आज मैं आपकी कैसे मदद कर सकता हूँ?",
+  };
+
+  const backLabel = { en: "🔙 Back to Menu", hi: "🔙 मुख्य मेनू पर वापस" };
+
+  function nextId(current: number) {
+    return current + 1;
+  }
+
+  // Open chat: send welcome message once
+  function handleOpen() {
+    setIsOpen(true);
+    if (!hasOpenedRef.current) {
+      hasOpenedRef.current = true;
+      setMsgIdCounter((prev) => {
+        const id = nextId(prev);
+        setMessages([{ id, from: "bot", text: welcomeMsg[lang] }]);
+        return id;
+      });
+      setShowBackToMenu(false);
+    }
+  }
+
+  // Focus input when panel opens
+  useEffect(() => {
+    if (isOpen) {
+      setTimeout(() => inputRef.current?.focus(), 100);
+    }
+  }, [isOpen]);
+
+  function addMessages(userText: string, botText: string) {
+    setMsgIdCounter((prev) => {
+      const userId = nextId(prev);
+      const botId = nextId(userId);
+      setMessages((msgs) => [
+        ...msgs,
+        { id: userId, from: "user", text: userText },
+        { id: botId, from: "bot", text: botText },
+      ]);
+      return botId;
+    });
+    // Scroll to bottom after React re-render
+    requestAnimationFrame(() => {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
+  function handleTopicClick(topic: string) {
+    const { text } = getBotResponse(topic, lang);
+    addMessages(topic, text);
+    setShowBackToMenu(true);
+  }
+
+  function handleBackToMenu() {
+    setShowBackToMenu(false);
+  }
+
+  function handleSend() {
+    const text = inputValue.trim();
+    if (!text) return;
+    setInputValue("");
+    const { text: botText } = getBotResponse(text, lang);
+    addMessages(text, botText);
+    setShowBackToMenu(true);
+  }
+
+  function handleKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
+    if (e.key === "Enter") {
+      handleSend();
+    }
+  }
+
+  const quickReplies = useMemo(
+    () => (showBackToMenu ? [backLabel[lang]] : chatTopics[lang]),
+    [showBackToMenu, lang],
+  );
+
+  return (
+    <>
+      {/* Floating chat button */}
+      <button
+        type="button"
+        onClick={isOpen ? () => setIsOpen(false) : handleOpen}
+        className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gov-blue text-white text-2xl shadow-gov-lg flex items-center justify-center hover:bg-gov-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue focus-visible:ring-offset-2"
+        aria-label={
+          isOpen ? "Close Sarkar Mitra chatbot" : "Open Sarkar Mitra chatbot"
+        }
+        data-ocid="chatbot.open_modal_button"
+      >
+        {isOpen ? "✕" : "💬"}
+      </button>
+
+      {/* Chat panel */}
+      {isOpen && (
+        <dialog
+          aria-label="Sarkar Mitra chatbot"
+          aria-modal="true"
+          className="fixed z-50 bottom-24 right-6 w-96 max-w-[calc(100vw-1.5rem)] max-h-[600px] bg-white rounded-xl shadow-gov-lg flex flex-col overflow-hidden sm:bottom-24 sm:right-6 sm:rounded-xl bottom-0 right-0 sm:max-w-96"
+          data-ocid="chatbot.dialog"
+          style={{ maxHeight: "min(600px, calc(100dvh - 7rem))" }}
+        >
+          {/* Header */}
+          <div className="flex items-center justify-between px-4 py-3 bg-gov-blue text-white flex-shrink-0">
+            <div>
+              <p className="font-bold text-sm">🤖 Sarkar Mitra</p>
+              <p className="text-xs text-blue-200">Your GovGuide Assistant</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-blue-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white text-white text-base"
+              aria-label="Close chatbot"
+              data-ocid="chatbot.close_button"
+            >
+              ✕
+            </button>
+          </div>
+
+          {/* Messages area */}
+          <div
+            className="flex-1 overflow-y-auto px-4 py-3 space-y-3 bg-gray-50"
+            aria-live="polite"
+            aria-label="Chat messages"
+          >
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={`flex ${
+                  msg.from === "user" ? "justify-end" : "justify-start"
+                }`}
+              >
+                <div
+                  className={`max-w-[80%] px-3 py-2 rounded-xl text-sm leading-relaxed ${
+                    msg.from === "user"
+                      ? "bg-gov-blue text-white rounded-br-sm"
+                      : "bg-white text-gray-800 shadow-sm border border-gray-100 rounded-bl-sm"
+                  }`}
+                >
+                  {msg.text}
+                </div>
+              </div>
+            ))}
+            <div ref={messagesEndRef} />
+          </div>
+
+          {/* Quick replies */}
+          <div className="px-3 py-2 flex flex-wrap gap-2 border-t border-gray-100 bg-white flex-shrink-0">
+            {quickReplies.map((reply) => (
+              <button
+                key={reply}
+                type="button"
+                onClick={() =>
+                  reply === backLabel[lang]
+                    ? handleBackToMenu()
+                    : handleTopicClick(reply)
+                }
+                className="px-3 py-1 text-xs font-medium bg-gov-panel text-gov-blue border border-gov-blue rounded-full hover:bg-gov-blue hover:text-white transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-gov-blue"
+                data-ocid="chatbot.button"
+              >
+                {reply}
+              </button>
+            ))}
+          </div>
+
+          {/* Input bar */}
+          <div className="flex items-center gap-2 px-3 py-3 border-t border-gray-100 bg-white flex-shrink-0">
+            <input
+              ref={inputRef}
+              type="text"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={
+                lang === "en" ? "Type your question..." : "अपना प्रश्न लिखें..."
+              }
+              className="flex-1 px-3 py-2 text-sm border border-gray-200 rounded-lg focus:outline-none focus:border-gov-blue transition-colors bg-gray-50"
+              aria-label="Chat input"
+              data-ocid="chatbot.input"
+            />
+            <button
+              type="button"
+              onClick={handleSend}
+              disabled={!inputValue.trim()}
+              className="w-9 h-9 flex items-center justify-center rounded-lg bg-gov-blue text-white hover:bg-gov-dark transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue"
+              aria-label="Send message"
+              data-ocid="chatbot.submit_button"
+            >
+              ➤
+            </button>
+          </div>
+        </dialog>
+      )}
+    </>
+  );
 }
 
 // ─────────────────────────────────────────────
@@ -974,6 +1305,7 @@ export default function App() {
         <AboutSection lang={lang} />
       </main>
       <Footer lang={lang} />
+      <Chatbot lang={lang} />
     </div>
   );
 }
