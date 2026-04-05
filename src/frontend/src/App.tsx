@@ -156,7 +156,7 @@ const services: Service[] = [
       "Official proof of annual family income, required for scholarships and government schemes.",
     descHi:
       "वार्षिक पारिवारिक आय का आधिकारिक प्रमाण, छात्रवृत्ति और सरकारी योजनाओं के लिए आवश्यक।",
-    video: "https://www.youtube.com/embed/qMeDFsE6HFM",
+    video: "https://www.youtube.com/embed/sHVU8Z7ymvk",
     stepsEn: [
       "Visit your district tehsildar office or state e-portal",
       "Fill in the income certificate application form",
@@ -191,7 +191,7 @@ const services: Service[] = [
       "Official certificate of caste/tribe status required for reservations and welfare schemes.",
     descHi:
       "आरक्षण और कल्याण योजनाओं के लिए जाति/जनजाति स्थिति का आधिकारिक प्रमाण पत्र।",
-    video: "https://www.youtube.com/embed/bfDmYQHZWFc",
+    video: "https://www.youtube.com/embed/5fStjmq56HY",
     stepsEn: [
       "Visit the Tehsildar or SDM office, or the state's online portal",
       "Fill in the caste certificate application form",
@@ -226,7 +226,7 @@ const services: Service[] = [
       "Proves residence in a particular state — required for jobs, education, and state welfare benefits.",
     descHi:
       "किसी राज्य में निवास साबित करता है — नौकरी, शिक्षा और राज्य कल्याण लाभ के लिए आवश्यक।",
-    video: "https://www.youtube.com/embed/3N0g2FHfT7k",
+    video: "https://www.youtube.com/embed/iRdPLvDnX3s",
     stepsEn: [
       "Go to the tehsildar office or state portal (e.g. e-District portal)",
       "Fill the domicile application mentioning years of residence",
@@ -261,7 +261,7 @@ const services: Service[] = [
       "Entitles families to subsidised food grains under the Public Distribution System (PDS).",
     descHi:
       "सार्वजनिक वितरण प्रणाली (PDS) के तहत परिवारों को सब्सिडी वाले खाद्यान्न का अधिकार देता है।",
-    video: "https://www.youtube.com/embed/vgQ3EqNJ5DU",
+    video: "https://www.youtube.com/embed/OrNfSSJjf1k",
     stepsEn: [
       "Visit the District Supply Office or the state food portal online",
       "Fill in the ration card application with family member details",
@@ -561,7 +561,6 @@ function ServiceDetailPanel({
           </h4>
           <ol className="space-y-2">
             {service.stepsEn.map((step, i) => (
-              // Steps are static data; stable string keys derived from content
               <li key={step} className="flex gap-3 text-sm text-gray-700">
                 <span
                   className="flex-shrink-0 w-6 h-6 rounded-full bg-gov-blue text-white text-xs font-bold flex items-center justify-center mt-0.5"
