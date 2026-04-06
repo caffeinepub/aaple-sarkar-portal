@@ -14017,7 +14017,8 @@ const t = {
     tollfree: "Toll-free · Mon–Sat · 9AM–6PM",
     proTip: "Pro Tip",
     proTipText: "Keep digital copies of all documents on your phone or DigiLocker before visiting the office.",
-    timeNote: "Times are approximate and may vary by district."
+    timeNote: "Times are approximate and may vary by district.",
+    clickToApply: "🖱️ Click to Apply on Aaple Sarkar Portal"
   },
   hi: {
     portalName: "गवगाइड पोर्टल",
@@ -14066,7 +14067,8 @@ const t = {
     tollfree: "टोल-फ्री · सोम–शनि · सुबह 9–शाम 6 बजे",
     proTip: "उपयोगी सुझाव",
     proTipText: "कार्यालय जाने से पहले अपने फ़ोन या DigiLocker पर सभी दस्तावेज़ों की डिजिटल प्रतियां रखें।",
-    timeNote: "समय अनुमानित है और जिले के अनुसार भिन्न हो सकता है।"
+    timeNote: "समय अनुमानित है और जिले के अनुसार भिन्न हो सकता है।",
+    clickToApply: "🖱️ आपले सरकार पोर्टल पर आवेदन करें"
   }
 };
 const services = [
@@ -14756,7 +14758,18 @@ function ServiceDetailPanel({
               /* @__PURE__ */ jsxRuntimeExports.jsx("p", { className: "text-xs text-amber-700", children: str.proTipText })
             ] })
           ] })
-        ] })
+        ] }),
+        /* @__PURE__ */ jsxRuntimeExports.jsx("div", { className: "px-6 pb-6 flex justify-center", children: /* @__PURE__ */ jsxRuntimeExports.jsx(
+          "a",
+          {
+            href: "https://aaplesarkar.mahaonline.gov.in/en",
+            target: "_blank",
+            rel: "noopener noreferrer",
+            className: "inline-flex items-center gap-2 px-8 py-3 bg-gov-blue text-white font-bold text-base rounded-lg shadow-gov hover:bg-gov-dark transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-gov-blue focus-visible:ring-offset-2",
+            "data-ocid": "services.click_to_apply",
+            children: str.clickToApply
+          }
+        ) })
       ]
     }
   );
